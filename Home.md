@@ -123,3 +123,10 @@ meta_value: test value
 2 rows in set (0.08 sec)
 </pre>
 
+Strategy to move an acf field to a different page:
+
+1. Determine the post_id of the from and to pages (look in wp_posts table)
+2. Determine the ACF field group post_id that is associated with the from and to page (look in wp_postmeta for meta_key rule for the particular page id in the conditional)
+3. Use the field name and the from ACF field group post_id to the find the meta_id's of the field
+4. Change the post_id of the meta_ids found in step 3 that are associated with the from acf field group to the post_id of the copy to acf field group
+5. Change the post_id of the meta_ids found in step 3 that are associated with the copy from page to the post_id of the copy to page 
