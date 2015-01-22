@@ -12,7 +12,7 @@ wp post meta set 1183 post_id 119
 wp post delete 111 --force
 
 wp post delete 102 --force //remove page
-wp post delete 105 //remove acf group
+wp post delete 105 --force //remove acf group
 
 wp post create --post_status=publish --post_type=page --post_title='Managed Services Page Link' 
 
@@ -21,6 +21,8 @@ wp post meta set <page id> _wp_page_template template-genericacf.php
 wp --require=/Users/mike/work/wp_from_gdoc/yaacf.php yaacf field_group create  --post_title='Managed Services Page Link' --post_status='publish' --page_id=<page id from above command>
 
 wp --require=/Users/mike/work/wp_from_gdoc/yaacf.php yaacf field create  --field_json_file='/Users/mike/work/wp_from_gdoc/acf_info.json' --field_group_id=<fgrpid from above> 
+
+wp --require=/Users/mike/work/wp_from_gdoc/yaacf.php yaacf field_group fixdblserializeall //need to research more why this is needed
 
 #adding a menu
 wp menu create "DATACENTERS"
