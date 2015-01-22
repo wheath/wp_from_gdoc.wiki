@@ -9,9 +9,9 @@ wp acf field move  --field_label='Section 1 Header' --field_order_no=0 --field_f
 
 wp post meta set 1183 post_id 119
 
-wp post delete 111
+wp post delete 111 --force
 
-wp post delete 102 //remove page
+wp post delete 102 --force //remove page
 wp post delete 105 //remove acf group
 
 wp post create --post_status=publish --post_type=page --post_title='Managed Services Page Link' 
